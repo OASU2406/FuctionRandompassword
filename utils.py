@@ -1,56 +1,23 @@
 import random
+def random_password(length): # parameter
+    chars = '' # กำหนดให้ chars เป็น สตริงว่าง
+    for main in range(length): # วนรอบตามจำนวน parameter ที่ใส่เข้ามา
 
-def case1():
-    numtex = '123456789'
-    n1 = random.choice(numtex) 
-    n2 = random.choice(numtex)
-    n3 = random.choice(numtex) 
-    n4 = random.choice(numtex)
-    n5 = random.choice(numtex) 
-    n6 = random.choice(numtex) 
-    n7 = random.choice(numtex) 
-    n8 = random.choice(numtex)
-    n9 = random.choice(numtex)
-    n10 = random.choice(numtex)
-    n11 = random.choice(numtex)
-    n12 = random.choice(numtex)
-    print(n1, n2, n3, n4, n5, n6, 
-          n7, n8, n9, n10, n11, n12)
+        # ช่วงตัวเลข (ASCII) ของตัวอักษร
+        _a_z = range(ord('a'), ord('z')) # a ถึง z
+        _A_Z = range(ord('A'), ord('Z')) # A ถึง Z
+        _0_9 = range(ord('0'), ord('9')) # 0 ถึง 9
 
+        for lower in (_a_z): # วนลูปเอาค่าในตัวแปร
+            chars += chr(lower) # แปลงค่าเป็นตัวตัวษรและ + เข้าไปในตัวแปร chars
 
-def case2():
-    num = '123456789'
-    numtex = 'abcdefghijklmnopqrstuvwxyz'
-    n1 = random.choice(num) 
-    n2 = random.choice(num)
-    n3 = random.choice(num) 
-    n4 = random.choice(num)
-    n5 = random.choice(num) 
-    n6 = random.choice(num) 
-    n7 = random.choice(numtex) 
-    n8 = random.choice(numtex)
-    n9 = random.choice(numtex)
-    n10 = random.choice(numtex) 
-    n11 = random.choice(numtex) 
-    n12 = random.choice(numtex)   
-    print(n1, n2, n3, n4, n5, n6, 
-          n7, n8, n9, n10, n11, n12)
+        for upper in (_A_Z): 
+            chars += chr(upper) 
 
-def case3():
-    num = '123456789'
-    numtex = 'abcdefghijklmnopqrstuvwxyz' \
-            'ABCDEFGHIKLMNOPQRSTUVWXYZ'
-    n1 = random.choice(num) 
-    n2 = random.choice(num)
-    n3 = random.choice(num) 
-    n4 = random.choice(num)
-    n5 = random.choice(num) 
-    n6 = random.choice(num) 
-    n7 = random.choice(numtex) 
-    n8 = random.choice(numtex)
-    n9 = random.choice(numtex)
-    n10 = random.choice(numtex) 
-    n11 = random.choice(numtex) 
-    n12 = random.choice(numtex)   
-    print(n1, n2, n3, n4, n5, n6, 
-          n7, n8, n9, n10, n11, n12)
+        for num in (_0_9): 
+            chars += chr(num) 
+
+    pswd = '' # กำหนดให้ pswd เป็น สตริงว่าง
+    for _ in range(length):
+        pswd += random.choice(chars) # ค่าในตัวตัวแปร result แต่ละตัว + เข้าในตัวแปล pswd
+    return pswd # ส่งสตริงที่สุ่มได้กลับไปให้ฟังก์ชันที่เรียกใช้งาน
